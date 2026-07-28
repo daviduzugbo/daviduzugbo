@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="David Uzugbo — Videographer, Video Editor & Content Strategist based in Lagos, Nigeria. Story-first visual content for brands and creators.">
+<meta name="theme-color" content="#080808">
+<title>David Uzugbo — Mobile Videographer & Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080808;
+    --bg2: #111111;
+    --bg3: #181818;
+    --text: #f0ece4;
+    --muted: #666;
+    --faint: #2a2a2a;
+    --accent: #e8c97a;
+    --accent2: #b89a55;
+    --border: #222;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 3rem;
+    background: rgba(8,8,8,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  nav.scrolled { border-bottom-color: var(--border); }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    color: var(--text);
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-logo em { font-style: normal; color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    border: 1px solid var(--accent2);
+    padding: 0.45rem 1rem;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-cta:hover { background: var(--accent); color: var(--bg); }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1.4rem;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 8vw, 7.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 2rem;
+    max-width: 14ch;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 46ch;
+    line-height: 1.8;
+    margin-bottom: 2.8rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .btn-primary {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    background: var(--accent);
+    color: var(--bg);
+    padding: 0.85rem 2rem;
+    font-weight: 400;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+
+  .btn-ghost {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--text); }
+  .btn-ghost::after { content: ' →'; }
+
+  .hero-stats {
+    position: absolute;
+    right: 3rem;
+    bottom: 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    align-items: flex-end;
+  }
+
+  .stat {
+    text-align: right;
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 0.2rem;
+  }
+
+  .hero-scroll-line {
+    position: absolute;
+    left: 3rem;
+    top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    color: var(--faint);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .hero-scroll-line::after {
+    content: '';
+    width: 1px;
+    height: 60px;
+    background: var(--faint);
+  }
+
+  /* ── SECTION COMMON ── */
+  section {
+    padding: 7rem 3rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.2rem;
+  }
+
+  /* ── ABOUT ── */
+  #about .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+    margin-top: 1rem;
+  }
+
+  .about-left .section-title { margin-bottom: 1.8rem; }
+
+  .about-body {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: #aaa;
+    line-height: 1.9;
+    margin-bottom: 1.4rem;
+  }
+  .about-body strong { color: var(--text); font-weight: 500; }
+
+  .about-quote {
+    margin-top: 2.4rem;
+    padding-left: 1.4rem;
+    border-left: 2px solid var(--accent);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  .about-right {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .about-tag {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .about-tag:first-child { border-top: 1px solid var(--border); }
+  .about-tag-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .about-tag-value {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text);
+    text-align: right;
+  }
+
+  /* ── SERVICES ── */
+  #services {
+    background: var(--bg2);
+  }
+
+  .services-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 5rem;
+    align-items: end;
+  }
+
+  .services-desc {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.85;
+    grid-column: 2;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .service-card {
+    background: var(--bg2);
+    padding: 2.4rem 2rem;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card:hover { background: var(--bg3); }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+  .service-card:hover::before { width: 100%; }
+
+  .service-num {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    color: var(--faint);
+    margin-bottom: 1.6rem;
+    display: block;
+  }
+
+  .service-name {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .service-desc {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1.6rem;
+  }
+
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .service-tag {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    color: var(--accent2);
+    border: 1px solid #2e2a1a;
+    padding: 0.25rem 0.6rem;
+    text-transform: uppercase;
+  }
+
+  /* ── SKILLS ── */
+  #skills .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    margin-top: 1rem;
+  }
+
+  .skill-group-title {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1.4rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .skill-list li {
+    font-size: 0.9rem;
+    color: #999;
+    font-weight: 300;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .skill-list li::before {
+    content: '';
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--accent2);
+    flex-shrink: 0;
+  }
+
+  /* ── COVERAGE ── */
+  #coverage {
+    background: var(--bg2);
+  }
+
+  .coverage-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+    align-items: end;
+  }
+
+  .coverage-desc {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.85;
+    grid-column: 2;
+  }
+
+  .coverage-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .coverage-item {
+    background: var(--bg2);
+    padding: 1.6rem 1.4rem;
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: #999;
+    line-height: 1.5;
+    transition: color 0.2s, background 0.2s;
+  }
+  .coverage-item:hover { color: var(--text); background: var(--bg3); }
+
+  /* ── WHY ── */
+  #why .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    margin-top: 1rem;
+  }
+
+  .why-item {
+    background: var(--bg);
+    padding: 2.4rem 2rem;
+  }
+
+  .why-icon {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .why-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.7rem;
+  }
+
+  .why-body {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--bg2);
+    text-align: center;
+    padding: 8rem 3rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .contact-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 1.4rem;
+    max-width: 18ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .contact-title em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .contact-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--muted);
+    margin-bottom: 3.5rem;
+    max-width: 40ch;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    padding: 0.85rem 1.8rem;
+    transition: all 0.2s;
+  }
+  .contact-link.primary {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .contact-link.primary:hover { opacity: 0.85; }
+  .contact-link.secondary {
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .contact-link.secondary:hover { border-color: var(--muted); color: var(--text); }
+
+  .contact-socials {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .contact-socials a {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .contact-socials a:hover { color: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-left {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .footer-right {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    color: var(--faint);
+  }
+
+  /* ── MOTION: HERO ENTRANCE ── */
+  .hero-eyebrow,
+  .hero-title,
+  .hero-sub,
+  .hero-actions,
+  .hero-stats,
+  .hero-scroll-line {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .hero-eyebrow    { animation-delay: 0.1s; }
+  .hero-title      { animation-delay: 0.25s; }
+  .hero-sub        { animation-delay: 0.4s; }
+  .hero-actions    { animation-delay: 0.55s; }
+  .hero-stats      { animation-delay: 0.65s; }
+  .hero-scroll-line{ animation-delay: 0.8s; }
+
+  @keyframes heroFadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── MOTION: SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* stagger children inside revealed containers */
+  .reveal > * {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.visible > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.05s; }
+  .reveal.visible > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.13s; }
+  .reveal.visible > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.21s; }
+  .reveal.visible > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.29s; }
+  .reveal.visible > *:nth-child(5) { opacity: 1; transform: none; transition-delay: 0.37s; }
+  .reveal.visible > *:nth-child(6) { opacity: 1; transform: none; transition-delay: 0.45s; }
+
+  /* ── MOTION: GOLD UNDERLINE HOVERS ── */
+  .nav-links a,
+  .contact-socials a,
+  .about-tag-value,
+  .skill-list li {
+    position: relative;
+  }
+  .nav-links a::after,
+  .contact-socials a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -2px;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.25s ease;
+  }
+  .nav-links a:hover::after,
+  .contact-socials a:hover::after {
+    width: 100%;
+  }
+
+  /* section labels slide in */
+  .section-label {
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .section-label.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* section titles fade up */
+  .section-title.anim {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+                transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+  }
+  .section-title.anim.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-eyebrow, .hero-title, .hero-sub,
+    .hero-actions, .hero-stats, .hero-scroll-line,
+    .reveal, .reveal > *,
+    .section-label, .section-title.anim {
+      opacity: 1; transform: none; animation: none; transition: none;
+    }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    #home { padding: 0 1.5rem 4rem; }
+    .hero-stats { right: 1.5rem; }
+    .hero-scroll-line { display: none; }
+    section { padding: 5rem 1.5rem; }
+    #about .about-grid,
+    .services-intro,
+    .coverage-intro { grid-template-columns: 1fr; gap: 2.5rem; }
+    .services-intro .section-title,
+    .coverage-intro .section-title { grid-column: 1; }
+    .services-desc, .coverage-desc { grid-column: 1; }
+    .services-grid { grid-template-columns: 1fr; }
+    .coverage-list { grid-template-columns: repeat(2, 1fr); }
+    #skills .skills-grid { grid-template-columns: 1fr; gap: 2rem; }
+    #why .why-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.8rem; text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#home" class="nav-logo">David <em>Uzugbo</em></a>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#services">services</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#coverage">coverage</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+  <a href="mailto:ebubeuzugbo@gmail.com" class="nav-cta">open to work →</a>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-scroll-line">scroll</div>
+
+  <div class="hero-eyebrow">Lagos, Nigeria · Visual Storyteller</div>
+
+  <h1 class="hero-title">
+    I don't capture moments.<br>I tell <em>stories.</em>
+  </h1>
+
+  <p class="hero-sub">
+    Videographer, editor, and content strategist turning raw footage and real ideas
+    into visual narratives that actually feel like something.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#services" class="btn-primary">View Services</a>
+    <a href="#contact" class="btn-ghost">Let's work together</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">1K–4K</div>
+      <div class="stat-label">avg. views / video</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">1K+</div>
+      <div class="stat-label">Instagram followers</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">core disciplines</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">// about</div>
+  <div class="about-grid reveal">
+    <div class="about-left">
+      <h2 class="section-title">Passion-driven.<br>Authenticity-first.</h2>
+      <p class="about-body">
+        I'm David Uzugbo — a mobile videographer, video editor, and content strategist
+        based in Lagos, Nigeria. I specialize in transforming raw footage and ideas into
+        <strong>compelling visual stories</strong> that connect, inform, and leave a lasting impression.
+      </p>
+      <p class="about-body">
+        My approach to content strategy isn't about perfection — it's about
+        <strong>realness</strong>. I help brands and creators build a presence that feels
+        genuinely them, not an imitation of someone else. In a world of copy-paste content,
+        I'm a strong advocate for showing up as you actually are.
+      </p>
+      <blockquote class="about-quote">
+        "Every shoot tells a story. My job is to tell that story in a unique way."
+      </blockquote>
+    </div>
+    <div class="about-right">
+      <div class="about-tag">
+        <span class="about-tag-label">Based</span>
+        <span class="about-tag-value">Lagos, Nigeria</span>
+      </div>
+      <div class="about-tag">
+        <span class="about-tag-label">Instagram</span>
+        <span class="about-tag-value">@daviduzugbo · @_davidsgallery</span>
+      </div>
+      <div class="about-tag">
+        <span class="about-tag-label">TikTok</span>
+        <span class="about-tag-value">@daviduzugbo</span>
+      </div>
+      <div class="about-tag">
+        <span class="about-tag-label">Primary Tools</span>
+        <span class="about-tag-value">CapCut · CapCut PC · Premiere Pro</span>
+      </div>
+      <div class="about-tag">
+        <span class="about-tag-label">Availability</span>
+        <span class="about-tag-value">Open to freelance & brand deals</span>
+      </div>
+      <div class="about-tag">
+        <span class="about-tag-label">Also</span>
+        <span class="about-tag-value">Growing music artist</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-intro">
+    <div>
+      <div class="section-label">// services</div>
+      <h2 class="section-title">What I bring<br>to the table.</h2>
+    </div>
+    <p class="services-desc">
+      Whether you need a full production pipeline or strategic direction for your
+      social presence, I handle it — from the first frame to the final caption.
+      Every deliverable is built around your story, not a template.
+    </p>
+  </div>
+
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <span class="service-num">001</span>
+      <div class="service-name">Videography</div>
+      <p class="service-desc">
+        Cinematic, story-driven capture for brands, events, and campaigns.
+        Mobile-first, flexible, and always frame-intentional.
+      </p>
+      <div class="service-tags">
+        <span class="service-tag">Events</span>
+        <span class="service-tag">Concerts</span>
+        <span class="service-tag">Corporate</span>
+        <span class="service-tag">Lifestyle</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">002</span>
+      <div class="service-name">Video Editing</div>
+      <p class="service-desc">
+        Post-production that transforms raw clips into polished, engaging content
+        — color graded, sound designed, and paced for maximum impact.
+      </p>
+      <div class="service-tags">
+        <span class="service-tag">Reels</span>
+        <span class="service-tag">TikTok</span>
+        <span class="service-tag">YouTube Shorts</span>
+        <span class="service-tag">Highlights</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">003</span>
+      <div class="service-name">Content Strategy</div>
+      <p class="service-desc">
+        Helping brands and creators build a social presence that is real, natural,
+        and authentically theirs — not a copy of what everyone else is doing.
+      </p>
+      <div class="service-tags">
+        <span class="service-tag">Planning</span>
+        <span class="service-tag">Direction</span>
+        <span class="service-tag">Optimization</span>
+        <span class="service-tag">Repurposing</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">004</span>
+      <div class="service-name">Digital Storytelling</div>
+      <p class="service-desc">
+        Crafting full visual narratives — from concept to final cut — that
+        communicate your message with emotion and clarity.
+      </p>
+      <div class="service-tags">
+        <span class="service-tag">Narrative</span>
+        <span class="service-tag">Documentary</span>
+        <span class="service-tag">Brand Story</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">005</span>
+      <div class="service-name">UGC Creation</div>
+      <p class="service-desc">
+        Authentic, platform-native user-generated content that blends into feeds
+        while making your brand unmissable.
+      </p>
+      <div class="service-tags">
+        <span class="service-tag">Instagram</span>
+        <span class="service-tag">TikTok</span>
+        <span class="service-tag">Paid UGC</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">006</span>
+      <div class="service-name">Brand Partnerships</div>
+      <p class="service-desc">
+        Open to long-term ambassador collaborations and sponsored content
+        deals with brands that value authentic storytelling.
+      </p>
+      <div class="service-tags">
+        <span class="service-tag">Ambassador</span>
+        <span class="service-tag">Sponsored</span>
+        <span class="service-tag">Freelance</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">// toolkit</div>
+  <h2 class="section-title">How I build it.</h2>
+
+  <div class="skills-grid reveal">
+    <div>
+      <div class="skill-group-title">production</div>
+      <ul class="skill-list">
+        <li>Mobile Videography</li>
+        <li>Shot Composition</li>
+        <li>Camera Movement</li>
+        <li>Storyboarding</li>
+        <li>Visual Storytelling</li>
+        <li>B-Roll Creation</li>
+      </ul>
+    </div>
+    <div>
+      <div class="skill-group-title">editing & technical</div>
+      <ul class="skill-list">
+        <li>CapCut</li>
+        <li>CapCut PC</li>
+        <li>Adobe Premiere Pro</li>
+        <li>Color Grading</li>
+        <li>Sound Design</li>
+        <li>Subtitle Integration</li>
+      </ul>
+    </div>
+    <div>
+      <div class="skill-group-title">creative & strategic</div>
+      <ul class="skill-list">
+        <li>Content Strategy</li>
+        <li>Creative Direction</li>
+        <li>Audience Engagement</li>
+        <li>Trend Research</li>
+        <li>Visual Branding</li>
+        <li>Content Repurposing</li>
+        <li>Platform Optimization</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- COVERAGE -->
+<section id="coverage">
+  <div class="coverage-intro">
+    <div>
+      <div class="section-label">// what I cover</div>
+      <h2 class="section-title">Every context.<br>Every story.</h2>
+    </div>
+    <p class="coverage-desc">
+      From high-energy concerts to intimate behind-the-scenes moments —
+      I've shot and edited it. Each context demands a different eye,
+      and I bring the right one every time.
+    </p>
+  </div>
+
+  <div class="coverage-list reveal">
+    <div class="coverage-item">Concert Coverage</div>
+    <div class="coverage-item">Conference Coverage</div>
+    <div class="coverage-item">Corporate Events</div>
+    <div class="coverage-item">Church Programs</div>
+    <div class="coverage-item">Live Performances</div>
+    <div class="coverage-item">Music Shows</div>
+    <div class="coverage-item">Behind-the-Scenes</div>
+    <div class="coverage-item">Social Gatherings</div>
+    <div class="coverage-item">Lifestyle Content</div>
+    <div class="coverage-item">Highlight Reels</div>
+    <div class="coverage-item">Documentary Style</div>
+    <div class="coverage-item">Personal Projects</div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="section-label">// why david</div>
+  <h2 class="section-title" style="margin-bottom: 3rem;">The difference<br>you'll actually feel.</h2>
+
+  <div class="why-grid reveal">
+    <div class="why-item">
+      <span class="why-icon">◈</span>
+      <div class="why-title">Story before everything</div>
+      <p class="why-body">
+        I don't just film — I think about narrative. Every edit, every cut,
+        every transition serves the story being told.
+      </p>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">◈</span>
+      <div class="why-title">Authenticity-driven strategy</div>
+      <p class="why-body">
+        Not "perfect" content. Real content. I help you show up as yourself,
+        because that's what actually builds audiences.
+      </p>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">◈</span>
+      <div class="why-title">Passion you can see</div>
+      <p class="why-body">
+        This is my craft, not just a job. Every project gets the full weight
+        of that — and you'll feel it in the final product.
+      </p>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">◈</span>
+      <div class="why-title">Full-pipeline capable</div>
+      <p class="why-body">
+        Film, edit, strategize, and advise — I can own the whole process so
+        you don't have to coordinate five different people.
+      </p>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">◈</span>
+      <div class="why-title">Platform fluency</div>
+      <p class="why-body">
+        Deep understanding of how Instagram, TikTok, and short-form platforms
+        actually work — and how to make content that performs on them.
+      </p>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">◈</span>
+      <div class="why-title">Professional & reliable</div>
+      <p class="why-body">
+        Clear communication, timely delivery, and a commitment to continuous
+        improvement on every single project.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-eyebrow">// let's create something real</div>
+  <h2 class="contact-title">Ready to tell your <em>story?</em></h2>
+  <p class="contact-sub">
+    Open for freelance projects, brand partnerships, ambassador deals,
+    and UGC collaborations. Let's make something that actually feels like something.
+  </p>
+
+  <div class="contact-links">
+    <a href="mailto:ebubeuzugbo@gmail.com" class="contact-link primary">ebubeuzugbo@gmail.com →</a>
+    <a href="tel:08143409218" class="contact-link secondary">08143409218</a>
+  </div>
+
+  <div class="contact-socials">
+    <a href="https://instagram.com/daviduzugbo" target="_blank">@daviduzugbo</a>
+    <a href="https://instagram.com/_davidsgallery" target="_blank">@_davidsgallery</a>
+    <a href="https://tiktok.com/@daviduzugbo" target="_blank">TikTok</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-left">© 2025 David Uzugbo · Lagos, Nigeria</span>
+  <span class="footer-right">visual storyteller · handcrafted html</span>
+</footer>
+
+<script>
+  // Nav scroll state
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Add .anim to all section titles so they animate
+  document.querySelectorAll('.section-title').forEach(el => el.classList.add('anim'));
+
+  // Unified scroll observer
+  const animEls = document.querySelectorAll('.reveal, .section-label, .section-title.anim');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  animEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
